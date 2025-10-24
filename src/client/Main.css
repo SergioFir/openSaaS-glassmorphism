@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  /* Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .chat-height {
+    @apply h-[calc(100vh_-_8.125rem)] lg:h-[calc(100vh_-_5.625rem)];
+  }
+  .inbox-height {
+    @apply h-[calc(100vh_-_8.125rem)] lg:h-[calc(100vh_-_5.625rem)];
+  }
+
+  /* Glassmorphism Utilities */
+
+  /* Glass Background with Blur */
+  .glass {
+    @apply backdrop-blur-glass bg-white/10 border border-white/20;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-glass-md bg-white/15 border border-white/30;
+  }
+
+  .glass-subtle {
+    @apply backdrop-blur-glass bg-white/5 border border-white/10;
+  }
+
+  /* Dark mode variants */
+  .dark .glass {
+    @apply bg-white/5 border-white/10;
+  }
+
+  .dark .glass-strong {
+    @apply bg-white/10 border-white/20;
+  }
+
+  .dark .glass-subtle {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Glass Text Styles */
+  .text-glass-lg {
+    @apply text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight;
+  }
+
+  .text-glass-xl {
+    @apply text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter;
+  }
+
+  /* Glass Shimmer Effect */
+  .glass-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Glass Hover Effects */
+  .hover-glass {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-glass:hover {
+    @apply bg-white/20 border-white/40 shadow-glass-lg;
+  }
+
+  /* Legacy gradients (keeping for backwards compatibility) */
+  .text-gradient-primary {
+    background: linear-gradient(to right, hsl(var(--secondary-muted)), hsl(var(--secondary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-primary-diagonal {
+    background: linear-gradient(135deg, hsl(var(--secondary-muted)), hsl(var(--secondary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gradient-primary {
+    background: linear-gradient(to right, hsl(var(--secondary-muted)), hsl(var(--secondary)));
+    padding: 1px;
+  }
+
+  .border-gradient-primary > * {
+    background: hsl(var(--background));
+  }
+}
+
+/* Here is an example of how to add a custom font. 
+* Fonts are stored in the public/fonts folder.
+* They are defined first here, then need to be referenced in the tailwind.config.js file
+* under `theme.extend.fontFamily`, and then can be used as a tailwind class, e.g. className='font-satoshi'.
+*/
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* third-party libraries CSS */
+
+.tableCheckbox:checked ~ div span {
+  @apply opacity-100;
+}
+.tableCheckbox:checked ~ div {
+  @apply bg-primary border-primary;
+}
+
+.apexcharts-legend-text {
+  @apply !text-muted-foreground;
+}
+.apexcharts-text {
+  @apply !fill-muted-foreground;
+}
+.apexcharts-xcrosshairs {
+  @apply !fill-border;
+}
+.apexcharts-gridline {
+  @apply !stroke-border;
+}
+.apexcharts-series.apexcharts-pie-series path {
+  @apply dark:!stroke-transparent;
+}
+.apexcharts-legend-series {
+  @apply !inline-flex gap-1.5;
+}
+.apexcharts-tooltip.apexcharts-theme-light {
+  @apply dark:!bg-card dark:!border-border;
+}
+.apexcharts-tooltip.apexcharts-theme-light .apexcharts-tooltip-title {
+  @apply dark:!bg-muted dark:!border-border;
+}
+.apexcharts-xaxistooltip,
+.apexcharts-yaxistooltip {
+  @apply dark:!bg-muted dark:!border-muted dark:!text-muted-foreground;
+}
+.apexcharts-xaxistooltip-bottom:after {
+  @apply dark:!border-b-muted;
+}
+.apexcharts-xaxistooltip-bottom:before {
+  @apply dark:!border-b-muted;
+}
+
+@layer base {
+  :root {
+    /* Glassmorphism Color System - Light Mode */
+    /* Warm orange/coral theme for TweetCraft */
+    --background: 30 40% 96%; /* Very Light Warm Gray */
+    --foreground: 20 30% 15%; /* Deep Warm Gray Text */
+
+    /* Cards - Glass effect relies on transparency */
+    --card: 30 40% 98%; /* Nearly White with warm tint */
+    --card-foreground: 20 30% 15%;
+    --card-accent: 30 40% 94%;
+    --card-accent-foreground: 20 30% 15%;
+    --card-subtle: 30 40% 100%;
+    --card-subtle-foreground: 20 30% 15%;
+
+    /* Popover */
+    --popover: 30 40% 98%;
+    --popover-foreground: 20 30% 15%;
+
+    /* Primary - Vibrant Coral/Orange */
+    --primary: 14 90% 60%; /* #FF6B4A - Coral */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Warm Peach */
+    --secondary: 25 85% 65%; /* #FF9671 - Peach */
+    --secondary-foreground: 20 30% 15%;
+    --secondary-muted: 25 85% 80%;
+    --secondary-muted-foreground: 20 30% 15%;
+
+    /* Muted */
+    --muted: 30 20% 90%;
+    --muted-foreground: 30 15% 40%;
+
+    /* Accent - Bright Orange */
+    --accent: 33 100% 55%; /* #FFA726 - Orange */
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Soft Red */
+    --destructive: 0 72% 65%; /* #EF4444 - Red */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Soft Green */
+    --success: 142 71% 45%; /* #10B981 - Green */
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Amber */
+    --warning: 38 92% 50%; /* #F59E0B - Amber */
+    --warning-foreground: 0 0% 100%;
+
+    /* Borders & Input - Very subtle */
+    --border: 30 20% 85%; /* Light subtle border */
+    --input: 30 20% 85%;
+    --ring: 14 90% 60%;
+
+    /* Border Radius - Rounded for glass effect */
+    --radius: 1.25rem;
+  }
+
+  .dark {
+    /* Glassmorphism Color System - Dark Mode */
+    --background: 220 30% 8%; /* Very Dark Blue-Gray */
+    --foreground: 220 20% 95%; /* Nearly White */
+
+    /* Cards */
+    --card: 220 30% 10%;
+    --card-foreground: 220 20% 95%;
+    --card-accent: 220 30% 14%;
+    --card-accent-foreground: 220 20% 95%;
+    --card-subtle: 220 30% 6%;
+    --card-subtle-foreground: 220 20% 95%;
+
+    /* Popover */
+    --popover: 220 30% 10%;
+    --popover-foreground: 220 20% 95%;
+
+    /* Primary - Bright Indigo */
+    --primary: 239 84% 70%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Bright Purple */
+    --secondary: 270 67% 78%;
+    --secondary-foreground: 220 30% 8%;
+    --secondary-muted: 270 67% 45%;
+    --secondary-muted-foreground: 220 20% 95%;
+
+    /* Muted */
+    --muted: 220 20% 20%;
+    --muted-foreground: 220 15% 65%;
+
+    /* Accent - Vibrant Purple */
+    --accent: 270 75% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 72% 70%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success */
+    --success: 142 71% 50%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning */
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Borders & Input */
+    --border: 220 20% 25%; /* Subtle dark border */
+    --input: 220 20% 25%;
+    --ring: 239 84% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
